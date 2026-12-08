@@ -1,0 +1,56 @@
+{
+ "meta": {
+  "beschreibung": "Mittel der kundenweisen Simulation gegen die exakte Kette (n = 2, gleiche Raten): z = (Mittel - exakt) / Standardfehler je Gruppe",
+  "gruppen": 24,
+  "laeufe": 6,
+  "besucher_je_lauf": 25000,
+  "einschwing": 2500,
+  "seed0": "300000 + 100 g"
+ },
+ "faelle": [
+  {
+   "lam": 1.0,
+   "T": 0.0,
+   "a": 1.0,
+   "exakt": 0.426321,
+   "z_mittel": 0.009,
+   "z_sd": 0.861484,
+   "z_max_betrag": 1.574631,
+   "rel_mittel_prozent": 0.068961,
+   "rel_se_prozent": 0.278705
+  },
+  {
+   "lam": 1.6,
+   "T": 3.0,
+   "a": 1.0,
+   "exakt": 2.828075,
+   "z_mittel": 0.170585,
+   "z_sd": 0.903115,
+   "z_max_betrag": 2.471113,
+   "rel_mittel_prozent": 0.411277,
+   "rel_se_prozent": 0.354116
+  },
+  {
+   "lam": 1.6,
+   "T": 2.0,
+   "a": 0.5,
+   "exakt": 2.553359,
+   "z_mittel": 0.122785,
+   "z_sd": 0.98762,
+   "z_max_betrag": 2.091475,
+   "rel_mittel_prozent": 0.413298,
+   "rel_se_prozent": 0.410415
+  },
+  {
+   "lam": 1.0,
+   "T": 2.0,
+   "a": 1.0,
+   "exakt": 0.737257,
+   "z_mittel": 0.056262,
+   "z_sd": 1.111671,
+   "z_max_betrag": 2.927338,
+   "rel_mittel_prozent": 0.153509,
+   "rel_se_prozent": 0.234068
+  }
+ ]
+}
