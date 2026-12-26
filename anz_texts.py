@@ -3,7 +3,7 @@
 EINLEITUNG = """
 Am Fahrgeschäft hängt eine **Wartezeit-Tafel**, die nur alle **T Abfertigungszeiten** neu gesetzt wird; Besucher wählen das Fahrgeschäft mit der kleinsten angezeigten
 Zeit. Die Demo fragt in einem erfundenen Park, **wann das schadet**: ab welchem Alter die Tafel schlechter ist als blindes Wählen, **wie viele Besucher** ihr folgen
-dürfen und ob eine **gröbere oder auf zwei Tafeln beschränkte** Anzeige das Alter besser verträgt. Ein verwandtes Modell untersucht Mitzenmacher für Lastanzeigen von Servern (periodisch veraltete Lastinformation, im Grenzfall unendlich vieler Server);
+dürfen und ob eine **gröbere oder auf zwei Tafeln beschränkte** Anzeige das Alter besser verträgt. Ein verwandtes Modell untersucht Mitzenmacher für Lastanzeigen von Servern (periodisch oder verzögert veraltete Lastinformation, im Grenzfall unendlich vieler Server und in Simulationen mit 8 und 100 Servern);
 die Demo rechnet nur n = 2, 4, 8 mit den genannten Annahmen und erzählt sie mit Fahrgeschäften. Alle Zahlen sind Modellannahmen (Poisson-Ankünfte, exponentielle Abfertigung, erfundene Raten), **keine Aussage über reale Parks**;
 Anwendungsbeispiel, keine Beratung. Weiter unten stehen die Expander **🔧 Wie wir das erreichen**, **🚧 Annahmen, Grenzen und bekannte Probleme** und **📐 Mathematische Formulierung**. Wer zuerst ohne Fachbegriffe lesen will, öffnet **💬 In einfachen Worten**.
 """
@@ -54,8 +54,8 @@ PROBLEME_MARKDOWN = """
 - **Streuung der Simulation.** Die Standardfehler der Tabellen gelten für die Läufe der Messreihe (unabhängige Zufalls-Seeds). Beim Abgleich mit der exakten Kette (n = 2, vier Fälle, je 24 Gruppen
   aus 6 Läufen zu 25 000 Besuchern) lag die Standardabweichung der z-Werte zwischen 0,86 und 1,11, der Mittelwert der z-Werte zwischen 0,01 und 0,17. Bei 6 Läufen je Gruppe wären bei korrekten Standardfehlern etwa 1,3 zu erwarten; einen Hinweis auf zu kleine Standardfehler gibt es in diesen vier Fällen nicht, sie sind eher etwas zu groß. Alle vier Mittelwerte lagen aber über dem exakten Wert (relativ +0,07 bis +0,41 %, Standardfehler 0,23 bis 0,41 %): eine kleine Verzerrung nach oben von etwa 1 bis 1,2 % lässt sich damit nicht ausschließen.
   Für n = 4 und 8 gibt es keine exakte Kette, dort gilt diese Prüfung nicht. Neben jeder Simulationszahl steht das Band (zwei Standardfehler).
-- **Nicht gemessen:** die exakte Kette für n > 2 und, in den gespeicherten Messreihen, für n = 2 bei Last 90 % (der Einzellauf rechnet sie dort mit ausgewiesener Kappungsmasse); zufällige Aktualisierungsabstände; Gehzeiten; mehrere Abfertigungen je Fahrgeschäft; eine alterbewusste Tafel
-  (die das Alter der Zahl mit anzeigt, Dahlin); die Frage, ob die Länge der Schlange über die Zeit schwingt.
+- **Nicht gemessen:** die exakte Kette für n > 2 und, in den gespeicherten Messreihen, für n = 2 bei Last 90 % (der Einzellauf rechnet sie dort mit ausgewiesener Kappungsmasse); zufällige Aktualisierungsabstände; Gehzeiten; mehrere Abfertigungen je Fahrgeschäft; Wahlregeln, die das Alter
+  der Angabe und die Ankunftsrate einrechnen (load interpretation, Dahlin); die Frage, ob die Länge der Schlange über die Zeit schwingt.
 - **Plattform:** Die Gleichverteilten des Zufalls (SplitMix64) sind auf jeder Plattform bitgleich, die Exponentialzahlen laufen über `np.log` (letzte Binärstelle plattformabhängig). Nachgerechnete Messreihen werden deshalb im Band verglichen.
 - **Im echten Browser nicht geprüft:** Dieser Stand wurde mit AppTest geprüft, nicht mit Mausklicks im Browser.
 """

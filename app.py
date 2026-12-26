@@ -306,7 +306,7 @@ with st.expander("🔧 Wie wir das erreichen – vollständiger Methodenvergleic
             "- **Gleichverteilter Zufall** (jeder Besucher wirft eine Münze): Formel. Bei ungleichen Raten oft instabil: dann steht „instabil“ statt einer Zahl.\n"
             "- **Zufall nach Raten**: Anteile proportional zur Rate.\n"
             "- **Beste feste Aufteilung**: die Anteile, die die mittlere Wartezeit minimieren (konvexes Problem, SLSQP, ohne Zufalls-Seed). Das ist der strengste Gegner ohne Zustandsinformation: eine Tafel muss auch diese schlagen.\n"
-            "- **Nicht gebaut:** eine alterbewusste Tafel (zeigt das Alter der Zahl mit); sie wäre der nächste Gegner und ist hier nicht gemessen.")
+            "- **Nicht gebaut:** Wahlregeln, die aus angezeigten Längen, dem Alter der Angabe und der Ankunftsrate Wahlwahrscheinlichkeiten bestimmen (load interpretation, Dahlin); sie wären ein weiterer Gegner und sind hier nicht gemessen.")
         refs_tab = [{"n": s.n, "Raten": s.raten, "Last": 100 * s.last, "gleichverteilt": refs["gleich"], "nach Raten": refs["raten"], "beste feste Aufteilung": refs["best"]}]
         st.dataframe(refs_tab, hide_index=True, column_config={"Last": st.column_config.NumberColumn(format="%.0f %%"), **{c: st.column_config.NumberColumn(format="%.2f") for c in ("gleichverteilt", "nach Raten", "beste feste Aufteilung")}})
     with tab_exakt:

@@ -2,10 +2,12 @@
 
 Fall-Demo für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Eine **Wartezeit-Tafel am Fahrgeschäft**, die nur alle T Abfertigungszeiten neu gesetzt wird: Besucher
 wählen das Fahrgeschäft mit der kleinsten angezeigten Zeit. Die Demo fragt in einem erfundenen Park (Modell, keine Parkdaten), **wann das schadet**, **wie viele Besucher** der Tafel folgen
-dürfen und ob eine **gröbere oder auf zwei Tafeln beschränkte** Anzeige das Alter besser verträgt. Ein verwandtes Modell untersucht Mitzenmacher für Lastanzeigen von Servern (periodisch veraltete Lastinformation, im Grenzfall unendlich vieler Server); die Demo rechnet nur n = 2, 4, 8 mit den
+dürfen und ob eine **gröbere oder auf zwei Tafeln beschränkte** Anzeige das Alter besser verträgt. Ein verwandtes Modell untersucht Mitzenmacher für Lastanzeigen von Servern (periodisch oder verzögert veraltete Lastinformation, im Grenzfall unendlich vieler Server und in Simulationen mit 8 und 100 Servern); die Demo rechnet nur n = 2, 4, 8 mit den
 genannten Annahmen und erzählt sie mit Fahrgeschäften. Anwendungsbeispiel, keine Beratung.
 
-*Stand: lokal gebaut und getestet; noch nicht deployt, noch nicht auf der Website veröffentlicht. Die Heimat der Demo ist die Themenseite „Freizeit & Veranstaltungen“ (Entscheidung vom 7.12.2026); die Erklärseite `anzeige-veraltet-erklaert.html` ist lokal erzeugt und noch nicht hochgeladen.*
+**[→ Demo live ausprobieren](https://sebastianhanisch-anzeige-veraltet-demo.streamlit.app/)**
+
+Die Heimat der Demo ist die Themenseite „Freizeit & Veranstaltungen“ der Website; ausführlich erklärt wird sie auf [anzeige-veraltet-erklaert.html](https://sebastianhanisch.net/anzeige-veraltet-erklaert.html).
 
 ## Warum dieses Problem
 
@@ -76,9 +78,9 @@ besser als Vorrang) und **Tagesroute** (nur Verweis, nicht gebaut).
 * **Rasterzahlen hängen am Erzeuger der Instanzen:** 35 von 76 bei T = 4 ist keine allgemeine Zahl; bei σ = 0 waren es 17 von 30, bei σ = 0,75 2 von 8.
 * **Der beste Anteil a\*** ist ein Rückblick-Optimum; wie viele Besucher einer Tafel tatsächlich folgen, ist offen.
 * **Nicht gemessen:** exakte Kette für n > 2 und, in den gespeicherten Messreihen, für n = 2 bei Last 90 % (der Einzellauf rechnet sie dort mit ausgewiesener Kappungsmasse); zufällige Aktualisierungsabstände; je Fahrgeschäft verschiedener Takt; mehrere Abfertigungen je Fahrgeschäft; Gehzeit; Abbruch und Rückkehr;
-  eine alterbewusste Tafel (die das Alter der Zahl mit anzeigt, Dahlin); Schwingungen der Schlangenlänge.
+  Wahlregeln, die das Alter der Angabe und die Ankunftsrate einrechnen (load interpretation, Dahlin); Schwingungen der Schlangenlänge.
 * **Plattform:** Die Gleichverteilten des Zufalls (SplitMix64) sind auf jeder Plattform bitgleich, die Exponentialzahlen laufen über `np.log` (letzte Binärstelle plattformabhängig); nachgerechnete Messreihen werden im Band verglichen.
-* **Im echten Browser nicht geprüft** (nur AppTest); die Tests sind unter Linux (Python 3.12, frische Installation) grün, für andere Bibliotheksstände nicht geprüft; die Erklärseite `anzeige-veraltet-erklaert.html` ist lokal erzeugt, noch nicht hochgeladen.
+* **Im echten Browser nicht geprüft** (nur AppTest); die Tests sind unter Linux (Python 3.12, frische Installation) grün, für andere Bibliotheksstände nicht geprüft.
 
 ## Verifikation
 
@@ -117,15 +119,18 @@ besser als Vorrang) und **Tagesroute** (nur Verweis, nicht gebaut).
 
 * **Eine Kulisse zum Umschalten (Fahrgeschäft oder Server):** nur ein Satz und die Wörter „Schlange“, „Anzeige“, „Abfertigung“.
 * **Virtuelle Schlange und Tagesroute als Reiter:** nur als Absatz mit Verweis (`priority-queue-demo`, `gewinn-touren-demo`, `time-dependent-demo`); die virtuelle Schlange hat keine Information im Spiel, die Tagesroute bräuchte ein anderes Modell.
-* **Alterbewusste Tafel, exakte Kette für n > 2, zufällige Aktualisierungsabstände:** nicht gemessen.
+* **Wahlregeln, die das Alter der Angabe einrechnen (Dahlin), exakte Kette für n > 2, zufällige Aktualisierungsabstände:** nicht gemessen.
 * **Nachbarn mit anderem Schwerpunkt:** `power-of-d-demo` (Wahl nach Länge von d Schlangen, Auskunft sofort und exakt), `nash-demo` und `sitzplatz-demo` (Herdenverhalten bei aktueller Anzeige, Anteil Mitwissender),
   `schlangenwahl-demo` und `schlangenwahl-spieler-demo` (Länge zeigen, aktuell, eine Kasse), `bunching-demo` (Selbstverstärkung durch Last), `meldeverzug-demo` (Verzögerung im Lager), `priority-queue-demo`
   (Vorrang bei einer Abfertigung). Hier neu: die Verzögerung der Anzeige in einer stochastischen Schlange mit Wahl, Teilnutzung, Rundung und zwei Tafeln bei kleinem n; „Herdenverhalten“ als solches ist nicht neu.
 
 ## Quellen
 
-Modell, Herkunft genannt, Formeln selbst hergeleitet; die Schwelle T\* ist eigene Messung, kein Literaturwert. Lesestufen: Mitzenmacher (Lastanzeigen mit veralteter Information, „zwei Wahlmöglichkeiten“), Dahlin (Anzeigen mit
-Alter), Pender und Mitautoren (Schwingungen im Fluidmodell), Hassin, Guo und Zipkin (Information in Warteschlangen): Fachliteratur, hier nicht Zeile für Zeile nachgerechnet.
+Modell, Herkunft genannt, Formeln selbst hergeleitet; die Schwelle T\* ist eigene Messung, kein Literaturwert.
+
+* Mitzenmacher, M. (2000): How useful is old information? IEEE Transactions on Parallel and Distributed Systems 11(1), 6–20 (gelesen: Vorabfassung des Autors). Lastanzeigen von Servern, periodisch oder verzögert aktualisiert; Grenzfall unendlich vieler Server und Simulationen mit 8 und 100 Servern. Die Wahl unter zwei zufällig gezogenen Servern bleibt dort über einen weiten Bereich des Alters wirksam, während die scheinbar kürzeste Schlange schaden kann.
+* Dahlin, M. (2000): Interpreting stale load information. IEEE Transactions on Parallel and Distributed Systems 11(10), 1033–1047 (gelesen: [Fassung des Autors](https://www.cs.utexas.edu/~dahlin/papers/tpds-loadBalance00.pdf), Einleitung, Verwandtes, Modelle und Schluss). Wahlregeln, die Lastauskunft, ihr Alter und die Ankunftsrate einrechnen; eine zu niedrig geschätzte Ankunftsrate kann die Leistung stark verschlechtern.
+* Pender, J.; Rand, R. H.; Wesson, E.: Managing information in queues: the impact of giving delayed information to customers. [arXiv:1610.01972](https://arxiv.org/abs/1610.01972) (gelesen: Einleitung, erstes Modell und Schluss). Fluidmodelle mit zwei Schlangen; verzögerte Auskunft kann Schwingungen erzeugen.
 
 ## Lokal ausführen
 
